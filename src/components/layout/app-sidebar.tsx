@@ -1,10 +1,10 @@
 "use client"
 
-import { SchoolIcon } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { NavUser, type NavUserProps } from "@/components/layout/nav-user"
+import { SchoolLogo } from "@/components/shared/school-logo"
 import {
   Sidebar,
   SidebarContent,
@@ -27,13 +27,17 @@ export function AppSidebar({ user }: { user: NavUserProps["user"] }) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" render={<Link href="/dashboard" />}>
-              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                <SchoolIcon className="size-4" />
-              </div>
+            <SidebarMenuButton
+              size="lg"
+              className="hover:bg-transparent active:bg-transparent"
+              render={<Link href="/dashboard" />}
+            >
+              <SchoolLogo size={28} className="size-8" />
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-semibold">{siteConfig.name}</span>
-                <span className="truncate text-xs text-muted-foreground">Management</span>
+                <span className="truncate text-xs text-sidebar-foreground/70">
+                  {siteConfig.tagline}
+                </span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -50,6 +54,7 @@ export function AppSidebar({ user }: { user: NavUserProps["user"] }) {
                   <SidebarMenuButton
                     isActive={pathname === item.href || pathname.startsWith(`${item.href}/`)}
                     tooltip={item.title}
+                    className="data-active:shadow-[inset_3px_0_0_var(--sidebar-primary)]"
                     render={<Link href={item.href} />}
                   >
                     <item.icon />

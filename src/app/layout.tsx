@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 
 import { Providers } from "@/components/providers"
@@ -22,6 +22,11 @@ export const metadata: Metadata = {
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
+}
+
+// Browser UI colour: the logo's indigo ring.
+export const viewport: Viewport = {
+  themeColor: "#2d1b72",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

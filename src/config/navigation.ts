@@ -26,9 +26,12 @@ export type NavGroup = {
 }
 
 export const siteConfig = {
-  name: "Danish School System",
+  name: "Danish School System KPK",
   shortName: "DSS",
-  description: "School management system for students, staff, academics and finance.",
+  tagline: "Knowledge for Wisdom",
+  location: "Mingora, Swat",
+  logo: "/brand/logo.png",
+  description: "School management system for students, staff, attendance, fees and finance.",
 }
 
 export const navigation: NavGroup[] = [

@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Build output in any nested folder.
     "**/.next/**",
+    // Editor tooling (GitHub Copilot modernize), not project code.
+    ".github/modernize/**",
   ]),
 ])
 

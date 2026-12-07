@@ -2,11 +2,13 @@
 
 ## Project
 
-School management system for a Danish School in Pakistan (currency PKR, English only,
-`Asia/Karachi`). It is used only by the school's office team (owner, principal, accountant, admin
-staff). Students, parents and teachers have no logins. It has 12 parts: students, guardians,
-student attendance, fees, staff, staff attendance and leave, salary, transport, expenses, income
-and finance, dashboard and reports, and users and security.
+School management system for **Danish School System KPK** (DSS, motto "Knowledge for Wisdom"),
+Near Bypass Chowk, Fizagat, Mingora, Swat, Pakistan (currency PKR, English only, `Asia/Karachi`).
+It is used only by the school's office team (owner, principal, accountant, admin staff). Students,
+parents and teachers have no logins. It has 12 parts: students, guardians, student attendance,
+fees, staff, staff attendance and leave, salary, transport, expenses, income and finance,
+dashboard and reports, and users and security. Change request CR-1 adds Exams & DMC (marks entry
+and printed Detailed Marks Certificates).
 
 - **[PLAN.md](PLAN.md) is the source of truth** for scope, database design, build order (M0–M13)
   and progress. Read the relevant module section before starting work, and tick its checklist and
@@ -14,14 +16,19 @@ and finance, dashboard and reports, and users and security.
 - The client-approved requirements are in `School_Management_System_Development_Plan.pdf`.
 - We build **one module at a time**, each with its own Supabase migration. Don't start the next
   module until the current one meets its "Done when" line.
+- The schedule is **3 weeks with a live deploy and client demo at the end of each week** (PLAN.md
+  §0). Each week's modules must be finished, pushed and deployed by its demo day. Follow the weekly
+  release procedure in §0 and log client feedback in PLAN.md §9.
 
 ## Scope guard
 
 Never build anything on PLAN.md's "Not included" list: parent/student/teacher logins,
-SMS/WhatsApp/email, exams and results, timetable, library, inventory, multi-campus, a second
-language, biometric devices, ID cards, document/bill storage, automatic late fines, expense
-approvals, activity/audit log, custom report builder. If a request falls outside the 12 parts,
-say it is a change request before doing it. Photos (student, staff, school logo) are in scope.
+SMS/WhatsApp/email, exam timetables/date sheets/seating/online results, timetable, library,
+inventory, multi-campus, a second language, biometric devices, ID cards, document/bill storage,
+automatic late fines, expense approvals, activity/audit log, custom report builder. Exams are in
+scope **only** as CR-1 (marks entry, results, DMC print). If a request falls outside the 12 parts
+and the recorded change requests, say it is a change request and add it to PLAN.md §1 before
+doing it. Photos (student, staff, school logo) are in scope.
 
 ## Commands
 
@@ -125,6 +132,12 @@ Supabase (`@supabase/ssr`).
 - **Printing:** print views live under `src/app/print/...`, use `PrintLayout` (school name and
   logo header) and `@media print` styles. PDF export = browser "Save as PDF". Excel export =
   `exceljs`.
+- **Brand:** the theme comes from the school logo (PLAN.md §6). Use the tokens (`primary`,
+  `success`, `warning`, `destructive`, `info`, `sidebar-*`, `chart-1…5`) and never hard-code
+  colours. Show the logo with `SchoolLogo` (`src/components/shared/school-logo.tsx`), and read the
+  school name and motto from `siteConfig`. Printed documents also read the address and phones from
+  `school_settings`. Don't edit the client's originals in `public/assets/`; derived files go in
+  `public/brand/`.
 - **UI components:** add them with `npx shadcn@latest add <name>`. Avoid hand-editing
   `src/components/ui/*`. Put reusable app components in `src/components/shared/`.
 - **Style:** Prettier config is the authority (no semicolons, double quotes, width 100, sorted
