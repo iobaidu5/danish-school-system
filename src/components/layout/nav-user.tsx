@@ -20,20 +20,13 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { roleLabels } from "@/config/roles"
+import { initials } from "@/lib/format"
 import type { AppUser } from "@/lib/session"
 import { createClient } from "@/lib/supabase/client"
 
 export type NavUserProps = {
   user: AppUser
-}
-
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase()
 }
 
 export function NavUser({ user }: NavUserProps) {
@@ -51,15 +44,17 @@ export function NavUser({ user }: NavUserProps) {
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger render={<SidebarMenuButton size="lg" />}>
-            <Avatar className="size-8 rounded-lg">
+            <Avatar className="size-9 rounded-lg">
               {user.image && <AvatarImage src={user.image} alt={user.name} />}
-              <AvatarFallback className="rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+              <AvatarFallback className="rounded-lg bg-sidebar-primary font-bold text-sidebar-primary-foreground">
                 {initials(user.name)}
               </AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-medium">{user.name}</span>
-              <span className="truncate text-xs text-sidebar-foreground/70">{user.email}</span>
+              <span className="truncate font-semibold">{user.name}</span>
+              <span className="truncate text-xs text-sidebar-foreground/65">
+                {roleLabels[user.role]}
+              </span>
             </div>
             <ChevronsUpDownIcon className="ml-auto size-4" />
           </DropdownMenuTrigger>
@@ -73,7 +68,7 @@ export function NavUser({ user }: NavUserProps) {
               <DropdownMenuLabel>
                 <div className="grid text-sm leading-tight">
                   <span className="truncate font-medium text-foreground">{user.name}</span>
-                  <span className="truncate text-xs capitalize">{user.role}</span>
+                  <span className="truncate text-xs">{user.email}</span>
                 </div>
               </DropdownMenuLabel>
             </DropdownMenuGroup>

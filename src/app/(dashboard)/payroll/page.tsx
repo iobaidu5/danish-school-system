@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 
 import { ModulePlaceholder } from "@/components/layout/module-placeholder"
 
-export const metadata: Metadata = { title: "Teachers" }
+export const metadata: Metadata = { title: "Payroll" }
 
 export default function Page() {
-  return <ModulePlaceholder href="/teachers" />
+  return <ModulePlaceholder href="/payroll" />
 }

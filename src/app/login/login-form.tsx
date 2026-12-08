@@ -40,9 +40,9 @@ export function LoginForm() {
   }
 
   return (
-    <Card>
+    <Card className="shadow-lg">
       <CardHeader className="text-center">
-        <CardTitle className="text-xl">Welcome back</CardTitle>
+        <CardTitle className="text-2xl font-extrabold">Welcome back</CardTitle>
         <CardDescription>Sign in with your school account</CardDescription>
       </CardHeader>
       <CardContent>
@@ -59,7 +59,7 @@ export function LoginForm() {
                     id="email"
                     type="email"
                     autoComplete="email"
-                    placeholder="you@school.com"
+                    placeholder="you@example.com"
                     aria-invalid={fieldState.invalid}
                   />
                   {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -83,7 +83,12 @@ export function LoginForm() {
                 </Field>
               )}
             />
-            <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full"
+              disabled={form.formState.isSubmitting}
+            >
               {form.formState.isSubmitting && <Spinner />}
               Sign in
             </Button>

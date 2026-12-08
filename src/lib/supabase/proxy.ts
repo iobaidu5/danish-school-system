@@ -1,13 +1,16 @@
 import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
 
+import { authBypass, devCredentials } from "@/lib/auth-bypass"
+import type { Database } from "@/types/database.types"
+
 const PUBLIC_PATHS = ["/login", "/auth"]
 
 /** Refreshes the Supabase session cookie and redirects based on auth state. */
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request })
 
-  const supabase = createServerClient(
+  const supabase = createServerClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
     {
@@ -29,10 +32,17 @@ export async function updateSession(request: NextRequest) {
 
   // Do not run code between createServerClient and getClaims(): it refreshes the session.
   const { data } = await supabase.auth.getClaims()
-  const isSignedIn = Boolean(data?.claims)
+  let isSignedIn = Boolean(data?.claims)
 
   const { pathname } = request.nextUrl
   const isPublic = PUBLIC_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`))
+
+  // Dev only: sign in as the seeded user instead of showing the login page.
+  // The session cookies land on both the request and the response through setAll above.
+  if (!isSignedIn && !isPublic && authBypass) {
+    const { error } = await supabase.auth.signInWithPassword(devCredentials)
+    isSignedIn = !error
+  }
 
   if (!isSignedIn && !isPublic) {
     return redirectWithCookies(request, response, "/login", { next: pathname })

@@ -9,7 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-highlight: var(--sidebar-highlight);
   --color-sidebar-border: var(--sidebar-border);
@@ -156,5 +156,71 @@
   }
   html {
     @apply font-sans;
+    /* Inter: disambiguated 1/l/I and flat-top 3 make admission numbers and amounts easier to read. */
+    font-feature-settings: "cv05", "cv08", "ss01";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Printed documents (PrintLayout): A4, always the light palette, even in dark mode.
+ * ------------------------------------------------------------------------- */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@layer components {
+  .print-doc {
+    color-scheme: light;
+    --foreground: oklch(0.2 0.04 284);
+    --muted-foreground: oklch(0.45 0.03 284);
+    --primary: oklch(0.33 0.145 284);
+    --success: oklch(0.52 0.14 150);
+    --border: oklch(0.86 0.015 284);
+    --muted: oklch(0.96 0.012 284);
+    color: var(--foreground);
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+  }
+  .print-table th {
+    border: 1px solid var(--border);
+    background: var(--muted);
+    padding: 6px 8px;
+    color: var(--primary);
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  .print-table td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+  }
+  .print-table tfoot td {
+    background: var(--muted);
+    font-weight: 700;
+  }
+  .print-table tr {
+    break-inside: avoid;
   }
 }

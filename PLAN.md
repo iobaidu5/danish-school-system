@@ -525,21 +525,39 @@ Each module follows the workflow in [CLAUDE.md](CLAUDE.md#module-workflow-defini
       success/warning/info tokens, indigo sidebar with a green active marker
 - [x] Transparent logo `public/brand/logo.png`, favicon `src/app/icon.png`, `apple-icon.png`;
       `SchoolLogo` component; branded sidebar header and login page
-- [ ] `supabase init`; `supabase start` works locally; `supabase/.gitignore` committed
-- [ ] Migration: extensions (`pg_trgm`), `set_updated_at()`, `today_pk()`, `school_settings`
-      (with the school's real details), academic years, classes, sections, subjects,
-      departments, `photos` bucket + policies
-- [ ] `seed.sql` (local only): current year, classes Nursery–10 with sections, sample data
-- [ ] Generate `src/types/database.types.ts`; type the browser/server clients with `Database`
-- [ ] `src/lib/format.ts`: `formatPKR`, `formatDate`, `todayPK`, `formatCNIC`
-- [ ] Shared components: `DataTable` (TanStack v9 + URL paging/search), form field wrappers
-      (text, select, date, money, CNIC), `PhotoUpload`, `ConfirmDialog`, `PrintLayout`
-      (logo, name, address, phones)
-- [ ] Navigation restructured (§4), out-of-scope placeholder routes removed
-- [ ] Settings: school profile + logo, academic years, classes & sections, subjects, departments
-- [ ] Hosting (developer creates the accounts): private GitHub repo, hosted Supabase project
-      (`supabase link`, sign-ups off, email templates → `/auth/confirm`, site URL), Vercel project
-      linked to the repo with env vars; first production deploy
+- [x] `supabase init` (sign-ups off, invite-only auth). No local Docker stack: development runs
+      against the hosted project (decision 8 Dec 2026, see CLAUDE.md)
+- [x] Migration `20261207215917_foundation.sql`: `pg_trgm`, `set_updated_at()`, `today_pk()`,
+      placeholder `has_permission()` (M1 fills it in), `school_settings` (with the school's real
+      details), academic years + `set_current_academic_year()`, classes, sections, subjects (from
+      the DMC templates), departments, `photos` bucket + policies
+- [x] Migration pushed to the hosted project `kvfavolvnxrdkeoeiyqe` (8 Dec 2026)
+- [x] `seed.sql` (never pushed): years 2025-26/2026-27, Playgroup–Class 10 with sections,
+      departments. The same starter rows (without the dev login) were loaded into the hosted
+      project on 8 Dec 2026 for the demo; the client edits them in Settings.
+- [x] pgTAP tests `supabase/tests/00_foundation.test.sql` (RLS, single profile row, current year)
+- [x] pgTAP tests pass, 17/17 (8 Dec 2026). `supabase test db --linked` needs Docker, so they were
+      run through the Management API inside a block that always rolls back
+- [x] `src/types/database.types.ts` and clients typed with `Database`
+- [x] Regenerate types from the linked project
+- [x] `src/lib/format.ts`: `formatPKR`, `formatDate`, `formatDateLong`, `formatDateFull`,
+      `formatMonth`, `formatDateTime`, `todayPK`, `formatCNIC`, `maskCNIC`, `initials`
+- [x] Shared components: `DataTable` (TanStack v9 + URL paging/search), form field wrappers
+      (text, textarea, select, date, money, CNIC, switch), `PhotoUpload`, `ConfirmDialog`,
+      `PrintLayout` (logo, name, address, phones) + `/print/classes`
+- [x] CMS design pass: Inter + Plus Jakarta Sans, 36 px controls, semibold buttons,
+      success/destructive variants, status badges, table headers, page headers with icons,
+      header with date and current session, dashboard banner, stats and setup checklist
+- [x] Navigation restructured (§4), out-of-scope placeholder routes removed, unbuilt modules show
+      their week and demo day
+- [x] Settings: school profile + logo, academic years, classes & sections, subjects, departments
+- [x] Settings checked in the browser against the hosted project (pages load with live data and no
+      dev errors)
+- [x] Hosted Supabase project (developer's personal account, not the GYPF org): linked, sign-ups
+      off, password min 8, site URL + localhost redirect URLs
+- [ ] Hosting: private GitHub repo, Vercel project linked to the repo with env vars, production
+      URL added to Supabase site URL / redirect URLs, email templates → `/auth/confirm`; first
+      production deploy
 - **Done when:** a signed-in user can manage classes and sections and the school profile, and the
   branded app is live on Vercel against the hosted Supabase project.
 

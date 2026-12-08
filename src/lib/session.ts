@@ -4,9 +4,13 @@ import type { User } from "@supabase/supabase-js"
 import { redirect } from "next/navigation"
 import { cache } from "react"
 
+import type { ModuleKey } from "@/config/navigation"
+import type { Role } from "@/config/roles"
 import { createClient } from "@/lib/supabase/server"
 
-export type Role = "admin" | "teacher" | "student" | "parent" | "staff"
+export type { Role }
+
+export type PermissionAction = "view" | "edit"
 
 export type AppUser = {
   id: string
@@ -23,8 +27,8 @@ function toAppUser(user: User): AppUser {
     email,
     name: user.user_metadata.full_name ?? user.user_metadata.name ?? email.split("@")[0],
     image: user.user_metadata.avatar_url ?? null,
-    // Set via app_metadata (only writable server-side / by admins), never user_metadata.
-    role: (user.app_metadata.role as Role | undefined) ?? "staff",
+    // M1 replaces this with profiles.role.
+    role: "owner",
   }
 }
 
@@ -40,4 +44,15 @@ export async function requireUser() {
   const user = await getUser()
   if (!user) redirect("/login")
   return user
+}
+
+/**
+ * Whether the signed-in user may view/edit a module. These checks only hide UI; RLS is the guard.
+ * Until M1 adds the role_permissions matrix, every signed-in user may do everything (this mirrors
+ * the placeholder public.has_permission() in the foundation migration).
+ */
+export async function hasPermission(module: ModuleKey, action: PermissionAction) {
+  void module
+  void action
+  return (await getUser()) !== null
 }
